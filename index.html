@@ -939,6 +939,11 @@
                             <input type="radio" name="waitlist_pref" value="cualquiera" class="wl-radio-input">
                             Con cualquier profesional disponible
                         </label>
+
+                        <div class="form-group" style="margin-top: 15px; margin-bottom: 0;">
+                            <label for="waitlist_horario" style="font-size: 13px; color: var(--text-secondary); text-transform: none; letter-spacing: 0; margin-bottom: 8px;">Preferencia horaria <span style="font-size: 11px; opacity: 0.6; text-transform: none;">(Opcional)</span></label>
+                            <textarea id="waitlist_horario" name="waitlist_horario" rows="2" style="min-height: 65px; padding: 12px 14px; font-size: 14px;" placeholder="¿Alguna preferencia de horario o impedimento? (Ej: Preferiblemente por las tardes a partir de las 18h)"></textarea>
+                        </div>
                     </div>
                 </div>
 
@@ -1097,6 +1102,11 @@
                         <input type="checkbox" id="wl_cualquiera" class="wl-check-input" style="margin-right: 10px;">
                         Me da igual el especialista, apuntadme para el primer hueco que quede libre (con cualquier profesional).
                     </label>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label>Preferencia horaria <span style="font-size: 12px; opacity: 0.6; text-transform: none;">(Opcional)</span></label>
+                    <textarea id="wl_horario" rows="2" style="min-height: 65px; padding: 12px 14px; font-size: 14px;" placeholder="¿Alguna preferencia de horario o impedimento? (Ej: Preferiblemente por las tardes a partir de las 18h)"></textarea>
                 </div>
 
                 <button type="submit" id="btnSubmitWaitlist" style="margin-top: 0;">Apuntarme a la lista</button>
@@ -1411,6 +1421,7 @@
                         remoteJid: remoteJid,
                         also_waitlist: checkAlsoWaitlist.checked,
                         waitlist_pref: waitlistPref,
+                        waitlist_horario: checkAlsoWaitlist.checked ? (document.getElementById('waitlist_horario')?.value.trim() || '') : '',
                         // --- DATOS PERSONALES COMPLETOS ---
                         dni: document.getElementById('dni')?.value || '',
                         fechaNacimiento: document.getElementById('fechaNacimiento')?.value || '',
@@ -1528,7 +1539,8 @@
                         apellidos: document.getElementById('wl_apellidos').value,
                         telefono: document.getElementById('wl_telefono').value,
                         email: document.getElementById('wl_email').value,
-                        tratamiento: document.getElementById('wl_tratamiento').value
+                        tratamiento: document.getElementById('wl_tratamiento').value,
+                        horario_preferencia: document.getElementById('wl_horario')?.value.trim() || ''
                     })
                 });
                 document.getElementById('waitlistModal').classList.remove('active');
